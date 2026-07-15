@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import os
 import tkinter as tk
 from tkinter import filedialog, ttk, font, simpledialog, messagebox
@@ -47,8 +48,13 @@ class PlotGUI:
 
         fs = ("TkDefaultFont", 18)
         ttk.Label(left, text="Loaded files:", font=fs).pack(anchor=tk.W, padx=4, pady=2)
-        self.listbox = tk.Listbox(left, width=30, height=12, selectmode=tk.EXTENDED, exportselection=False)
-        self.listbox.pack(fill=tk.BOTH, expand=True, padx=4, pady=2)
+        list_frame = ttk.Frame(left)
+        list_frame.pack(fill=tk.BOTH, expand=True, padx=4, pady=2)
+        self.listbox = tk.Listbox(list_frame, width=30, height=12, selectmode=tk.EXTENDED, exportselection=False)
+        scrollbar = ttk.Scrollbar(list_frame, orient=tk.VERTICAL, command=self.listbox.yview)
+        self.listbox.configure(yscrollcommand=scrollbar.set)
+        self.listbox.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
 
         ctrl = ttk.Frame(left)
         ctrl.pack(fill=tk.X, padx=4, pady=4)
